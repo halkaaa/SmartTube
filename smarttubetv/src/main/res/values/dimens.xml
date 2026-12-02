@@ -3,8 +3,8 @@
     <!-- Default, same as xhdpi -->
     <!-- 320dpi, Amazon Fire TV Stick -->
 
-    <dimen name="card_width">200dp</dimen>
-    <dimen name="card_height">110dp</dimen>
+    <dimen name="card_width">216dp</dimen>
+    <dimen name="card_height">122dp</dimen> <!-- 16:9 like YouTube -->
     <!-- text_badge_image_view.xml, default: 12sp -->
     <dimen name="card_badge_text_size">14sp</dimen>
 
@@ -33,7 +33,7 @@
     <!-- Card view default size -->
     <!--
     <dimen name="lb_basic_card_title_text_size">14sp</dimen>
-    <dimen name="lb_basic_card_content_text_size">12sp</dimen>
+    <dimen name="lb_basic_card_content_text_size">13sp</dimen>
     -->
 
     <!-- Search items left margin (except first one). Original value: 70dp -->
@@ -95,8 +95,8 @@
     -->
     <!--<dimen name="lb_browse_item_horizontal_spacing">15dp</dimen>-->
     <!--<dimen name="lb_browse_item_vertical_spacing">15dp</dimen>-->
-    <dimen name="grid_item_horizontal_spacing">15dp</dimen>
-    <dimen name="grid_item_vertical_spacing">15dp</dimen>
+    <dimen name="grid_item_horizontal_spacing">20dp</dimen>
+    <dimen name="grid_item_vertical_spacing">24dp</dimen>
     <dimen name="grid_horizontal_margin">25dp</dimen>
 
     <!-- Browse headers spacing. Origin: 21dp -->
@@ -110,7 +110,7 @@
     <dimen name="lb_basic_card_info_padding">6dp</dimen>
     <dimen name="lb_basic_card_info_text_margin">2dp</dimen>
     <dimen name="lb_basic_card_title_text_size">16sp</dimen>
-    <dimen name="lb_basic_card_content_text_size">12sp</dimen>
+    <dimen name="lb_basic_card_content_text_size">13sp</dimen>
     <dimen name="lb_basic_card_info_badge_size">16dp</dimen>
 
     <!-- Elements below aren't used in the app -->
@@ -145,4 +145,11 @@
     <dimen name="yt_glass_button_primary_size">56dp</dimen>
     <dimen name="yt_glass_button_secondary_size">44dp</dimen>
     <dimen name="yt_glass_sheen_inset">22dp</dimen>
+    <dimen name="yt_chip_radius">14dp</dimen>
+    <dimen name="yt_chip_padding_horizontal">10dp</dimen>
+    <dimen name="yt_chip_padding_vertical">3dp</dimen>
+    <dimen name="yt_player_time_margin_top">2dp</dimen>
+    <dimen name="yt_player_info_spacing">14dp</dimen>
+    <dimen name="yt_player_controls_margin_top">14dp</dimen>
+    <dimen name="yt_player_divider_height">28dp</dimen>
 </resources>
