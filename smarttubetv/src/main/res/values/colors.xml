@@ -46,6 +46,18 @@
     <color name="scheme_blue_background">#33B5E5</color>
     <color name="scheme_blue_background_dark">#207EA1</color>
 
+    <!-- YouTube color scheme (modern dark UI) -->
+    <color name="yt_background">#0F0F0F</color>
+    <color name="yt_surface">#212121</color>
+    <color name="yt_surface_raised">#272727</color>
+    <color name="yt_red">#FF0033</color>
+    <color name="yt_text_primary">#F1F1F1</color>
+    <color name="yt_text_secondary">#AAAAAA</color>
+    <color name="yt_text_on_light">#0F0F0F</color>
+    <color name="yt_white">#FFFFFF</color>
+    <color name="yt_badge_background">#CC000000</color>
+    <color name="yt_progress_track">#66717171</color>
+
     <!-- Vineyard -->
     <color name="black_87pc">#77000000</color>
     <color name="primary_dark">#00796B</color>

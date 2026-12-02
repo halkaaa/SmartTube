@@ -134,4 +134,12 @@
     <dimen name="tooltip_vertical_padding_mod">6.5dp</dimen>
     <dimen name="tooltip_y_offset_non_touch_mod">0dp</dimen>
     <dimen name="tooltip_y_offset_touch_mod">16dp</dimen>
+
+    <!-- YouTube color scheme -->
+    <dimen name="yt_header_item_radius">20dp</dimen>
+    <dimen name="yt_card_focus_outline_width">3dp</dimen>
+    <dimen name="card_badge_corner_radius">4dp</dimen>
+    <dimen name="card_badge_margin">6dp</dimen>
+    <dimen name="header_item_padding_horizontal">10dp</dimen>
+    <dimen name="header_item_padding_vertical">5dp</dimen>
 </resources>

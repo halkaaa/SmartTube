@@ -84,6 +84,13 @@ public class ComplexImageCardView extends ImageCardView {
     }
 
     /**
+     * Sets the outline shown around the focused thumbnail. Null disables it.
+     */
+    public void setFocusOutline(android.graphics.drawable.Drawable outline) {
+        mComplexImageView.setFocusOutline(outline);
+    }
+
+    /**
      * Sets the progress.
      */
     public void setProgress(int percent) {
@@ -100,6 +107,8 @@ public class ComplexImageCardView extends ImageCardView {
         }
 
         enableVideoPreview(selected);
+
+        mComplexImageView.setFocusOutlineVisible(selected);
     }
 
     @Override
