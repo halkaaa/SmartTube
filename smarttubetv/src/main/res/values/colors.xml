@@ -57,6 +57,14 @@
     <color name="yt_white">#FFFFFF</color>
     <color name="yt_badge_background">#CC000000</color>
     <color name="yt_progress_track">#66717171</color>
+    <!-- Glass surfaces (translucent white over video/background) -->
+    <color name="yt_glass_fill">#26FFFFFF</color>
+    <color name="yt_glass_fill_focused">#59FFFFFF</color>
+    <color name="yt_glass_stroke">#33FFFFFF</color>
+    <color name="yt_glass_sheen">#33FFFFFF</color>
+    <!-- Player seek bar -->
+    <color name="yt_seek_track">#33FFFFFF</color>
+    <color name="yt_seek_buffered">#66FFFFFF</color>
 
     <!-- Vineyard -->
     <color name="black_87pc">#77000000</color>

@@ -102,6 +102,27 @@ public final class SeekBar extends View {
                 R.dimen.lb_playback_transport_progressbar_active_bar_height);
         mActiveRadius = context.getResources().getDimensionPixelSize(
                 R.dimen.lb_playback_transport_progressbar_active_radius);
+
+        // Optional colors provided by the current color scheme (e.g. YouTube: translucent track, red knob)
+        Integer trackColor = resolveThemeColor(context, com.liskovsoft.smartyoutubetv2.tv.R.attr.seekBarTrackColor);
+        if (trackColor != null) {
+            mBackgroundPaint.setColor(trackColor);
+        }
+        Integer knobColor = resolveThemeColor(context, com.liskovsoft.smartyoutubetv2.tv.R.attr.seekBarKnobColor);
+        if (knobColor != null) {
+            mKnobPaint.setColor(knobColor);
+        }
+    }
+
+    private static Integer resolveThemeColor(Context context, int attr) {
+        android.util.TypedValue value = new android.util.TypedValue();
+        if (!context.getTheme().resolveAttribute(attr, value, true)) {
+            return null;
+        }
+        if (value.resourceId != 0) {
+            return androidx.core.content.ContextCompat.getColor(context, value.resourceId);
+        }
+        return value.data;
     }
 
     /**

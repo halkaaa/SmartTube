@@ -142,4 +142,7 @@
     <dimen name="card_badge_margin">6dp</dimen>
     <dimen name="header_item_padding_horizontal">10dp</dimen>
     <dimen name="header_item_padding_vertical">5dp</dimen>
+    <dimen name="yt_glass_button_primary_size">56dp</dimen>
+    <dimen name="yt_glass_button_secondary_size">44dp</dimen>
+    <dimen name="yt_glass_sheen_inset">22dp</dimen>
 </resources>

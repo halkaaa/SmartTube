@@ -95,7 +95,28 @@ public class ControlButtonPresenterSelector extends PresenterSelector {
         public ViewHolder onCreateViewHolder(ViewGroup parent) {
             View v = LayoutInflater.from(parent.getContext())
                     .inflate(mLayoutResourceId, parent, false);
-            return new ActionViewHolder(v);
+            ActionViewHolder vh = new ActionViewHolder(v);
+            applyThemeBackground(vh);
+            return vh;
+        }
+
+        /**
+         * Optional "glass" button look provided by the current color scheme (e.g. YouTube).
+         * Legacy color schemes keep the original focus-only ripple.
+         */
+        private void applyThemeBackground(ActionViewHolder vh) {
+            if (!(vh.mFocusableView instanceof ImageView)) {
+                return;
+            }
+
+            android.content.Context context = vh.mFocusableView.getContext();
+            int attr = mLayoutResourceId == R.layout.lb_control_button_primary ?
+                    com.liskovsoft.smartyoutubetv2.tv.R.attr.playerButtonPrimaryBackground :
+                    com.liskovsoft.smartyoutubetv2.tv.R.attr.playerButtonSecondaryBackground;
+            android.util.TypedValue value = new android.util.TypedValue();
+            if (context.getTheme().resolveAttribute(attr, value, true) && value.resourceId != 0) {
+                ((ImageView) vh.mFocusableView).setImageResource(value.resourceId);
+            }
         }
 
         // Used inside: com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.ControlBarPresenter.ViewHolder.bindControlToAction()

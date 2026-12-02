@@ -17,6 +17,11 @@
     <attr name="headerItemBackground" format="reference"/>
     <attr name="headerLabelColor" format="reference"/>
     <attr name="headerIconTint" format="reference"/>
+    <!-- Player: optional glass buttons and seek bar colors -->
+    <attr name="playerButtonPrimaryBackground" format="reference"/>
+    <attr name="playerButtonSecondaryBackground" format="reference"/>
+    <attr name="seekBarTrackColor" format="reference"/>
+    <attr name="seekBarKnobColor" format="reference"/>
 
     <!-- Increase spacing between items in GridView -->
     <style name="GridViewStyle" parent="Widget.Leanback.GridItems.VerticalGridView">
@@ -263,8 +268,16 @@
     <style name="App.Theme.YouTube.Player" parent="App.Theme.Leanback.Player">
         <item name="android:windowBackground">@color/yt_background</item>
         <item name="playbackProgressPrimaryColor">@color/yt_red</item>
-        <item name="playbackProgressSecondaryColor">@color/white_50</item>
-        <item name="playbackControlsIconHighlightColor">@color/yt_white</item>
+        <item name="playbackProgressSecondaryColor">@color/yt_seek_buffered</item>
+        <!-- Color of "enabled" toggle buttons (subtitles on, repeat on...) -->
+        <item name="playbackControlsIconHighlightColor">@color/yt_red</item>
+        <item name="seekBarTrackColor">@color/yt_seek_track</item>
+        <item name="seekBarKnobColor">@color/yt_red</item>
+        <item name="playerButtonPrimaryBackground">@drawable/yt_glass_button_primary</item>
+        <item name="playerButtonSecondaryBackground">@drawable/yt_glass_button_secondary</item>
+        <item name="detailsDescriptionTitleStyle">@style/YouTube.PlayerTitle</item>
+        <item name="detailsDescriptionSubtitleStyle">@style/YouTube.PlayerSubtitle</item>
+        <item name="rowHeaderStyle">@style/YouTube.RowHeader</item>
         <item name="cardProgressStyle">@style/ProgressBarHorizontal.YouTube</item>
         <item name="shelfBackground">@color/yt_background</item>
         <item name="cardDefaultBackground">@color/yt_background</item>
@@ -294,6 +307,7 @@
         <item name="headerItemBackground">@drawable/yt_header_item_bg</item>
         <item name="headerLabelColor">@color/yt_header_text</item>
         <item name="headerIconTint">@color/yt_header_icon</item>
+        <item name="rowHeaderStyle">@style/YouTube.RowHeader</item>
         <item name="appLogo">@mipmap/app_logo_semi_red</item>
         <item name="android:colorAccent" tools:targetApi="21">@color/yt_red</item>
     </style>
@@ -313,6 +327,26 @@
     <style name="YouTube.CardContent" parent="Widget.Leanback.ImageCardView.ContentStyle">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:textColor">@color/yt_text_secondary</item>
+    </style>
+    <!-- Section titles above each row ("Recommended", "Subscriptions"...) -->
+    <style name="YouTube.RowHeader" parent="Widget.Leanback.Row.Header">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/yt_text_primary</item>
+    </style>
+    <!-- Player: video title and "channel • views • date" line -->
+    <style name="YouTube.PlayerTitle" parent="Widget.Leanback.DetailsDescriptionTitleStyle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/yt_white</item>
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowRadius">8</item>
+        <item name="android:shadowDy">1</item>
+    </style>
+    <style name="YouTube.PlayerSubtitle" parent="Widget.Leanback.DetailsDescriptionSubtitleStyle">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">#D9FFFFFF</item>
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowRadius">6</item>
+        <item name="android:shadowDy">1</item>
     </style>
     <!--  End Color scheme: YouTube  -->
 </resources>
