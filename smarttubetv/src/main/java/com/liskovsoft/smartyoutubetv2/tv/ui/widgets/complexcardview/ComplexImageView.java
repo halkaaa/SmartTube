@@ -2,6 +2,7 @@ package com.liskovsoft.smartyoutubetv2.tv.ui.widgets.complexcardview;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,6 +30,8 @@ public class ComplexImageView extends RelativeLayout {
     private FrameLayout mPreviewContainer;
     private ProgressBar mProgressBar;
     private TextView mBadgeText;
+    private View mFocusOutline;
+    private GradientDrawable mBadgeBackground;
     private ViewGroup mProgressContainer;
     private int mPreviewWidth;
     private int mPreviewHeight;
@@ -59,6 +62,32 @@ public class ComplexImageView extends RelativeLayout {
         mProgressBar = findViewById(R.id.clip_progress);
         mProgressContainer = findViewById(R.id.clip_info);
         mPreviewContainer = findViewById(R.id.preview_container);
+        mFocusOutline = findViewById(R.id.focus_outline);
+
+        // Rounded duration/live badge (like on YouTube)
+        mBadgeBackground = new GradientDrawable();
+        mBadgeBackground.setCornerRadius(getResources().getDimension(R.dimen.card_badge_corner_radius));
+        mBadgeBackground.setColor(Color.BLACK);
+        mBadgeText.setBackground(mBadgeBackground);
+    }
+
+    /**
+     * Shows outline around the thumbnail. Pass null drawable to disable.
+     */
+    public void setFocusOutline(android.graphics.drawable.Drawable outline) {
+        if (mFocusOutline == null) {
+            return;
+        }
+
+        mFocusOutline.setBackground(outline);
+    }
+
+    public void setFocusOutlineVisible(boolean visible) {
+        if (mFocusOutline == null || mFocusOutline.getBackground() == null) {
+            return;
+        }
+
+        mFocusOutline.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
     /**
@@ -109,7 +138,7 @@ public class ComplexImageView extends RelativeLayout {
             return;
         }
 
-        mBadgeText.setBackgroundColor(color);
+        mBadgeBackground.setColor(color);
     }
 
     /**

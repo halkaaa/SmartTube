@@ -39,6 +39,8 @@ public class VideoCardPresenter extends LongClickPresenter {
     private int mDefaultTextColor = -1;
     private int mSelectedBackgroundColor = -1;
     private int mSelectedTextColor = -1;
+    private int mSecondaryTextColor = -1;
+    private int mSelectedSecondaryTextColor = -1;
     private int mCardPreviewType;
     private int mThumbQuality;
     private int mWidth;
@@ -51,11 +53,17 @@ public class VideoCardPresenter extends LongClickPresenter {
         mDefaultBackgroundColor =
             ContextCompat.getColor(context, Helpers.getThemeAttr(context, R.attr.cardDefaultBackground));
         mDefaultTextColor =
-                ContextCompat.getColor(context, R.color.card_default_text);
+                getThemeColor(context, R.attr.cardDefaultTextColor, R.color.card_default_text);
         mSelectedBackgroundColor =
                 ContextCompat.getColor(context, Helpers.getThemeAttr(context, R.attr.cardSelectedBackground));
         mSelectedTextColor =
-                ContextCompat.getColor(context, R.color.card_selected_text_grey);
+                getThemeColor(context, R.attr.cardSelectedTextColor, R.color.card_selected_text_grey);
+        // Secondary text (channel, views, date) falls back to the title colors on legacy color schemes
+        boolean hasSecondaryColor = Helpers.getThemeAttr(context, R.attr.cardSecondaryTextColor) > 0;
+        mSecondaryTextColor = hasSecondaryColor ?
+                getThemeColor(context, R.attr.cardSecondaryTextColor, R.color.card_default_text) : mDefaultTextColor;
+        mSelectedSecondaryTextColor = hasSecondaryColor ? mSecondaryTextColor : mSelectedTextColor;
+        int focusOutlineResId = Helpers.getThemeAttr(context, R.attr.cardFocusOutline);
 
         mCardPreviewType = getCardPreviewType(context);
         mThumbQuality = getThumbQuality(context);
@@ -85,6 +93,9 @@ public class VideoCardPresenter extends LongClickPresenter {
         cardView.enableTitle(isTitleEnabled());
         cardView.enableContent(isContentEnabled());
         cardView.setBackgroundColor(mDefaultBackgroundColor); // background is temporarily visible during animations
+        if (focusOutlineResId > 0) {
+            cardView.setFocusOutline(ContextCompat.getDrawable(context, focusOutlineResId));
+        }
         //if (VERSION.SDK_INT >= 23 && MainUIData.instance(context).isUiTweakEnabled(MainUIData.UI_TWEAK_ROUNDED_CORNERS)) {
         //    cardView.setForeground(ContextCompat.getDrawable(context, R.drawable.lb_card_outline));
         //}
@@ -112,8 +123,13 @@ public class VideoCardPresenter extends LongClickPresenter {
         }
         TextView contentText = view.findViewById(R.id.content_text);
         if (contentText != null) {
-            contentText.setTextColor(textColor);
+            contentText.setTextColor(selected ? mSelectedSecondaryTextColor : mSecondaryTextColor);
         }
+    }
+
+    private static int getThemeColor(Context context, int attr, int fallbackColorResId) {
+        int colorResId = Helpers.getThemeAttr(context, attr);
+        return ContextCompat.getColor(context, colorResId > 0 ? colorResId : fallbackColorResId);
     }
 
     @Override
@@ -136,7 +152,7 @@ public class VideoCardPresenter extends LongClickPresenter {
                 video.badge
         );
         cardView.setBadgeColor(video.hasNewContent || video.isLive || video.isUpcoming ?
-                ContextCompat.getColor(context, R.color.dark_red) : ContextCompat.getColor(context, R.color.black));
+                ContextCompat.getColor(context, R.color.dark_red) : ContextCompat.getColor(context, R.color.yt_badge_background));
 
         if (mCardPreviewType != MainUIData.CARD_PREVIEW_DISABLED) {
             cardView.setPreview(video);

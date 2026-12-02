@@ -1,6 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.tv.presenter;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
@@ -10,6 +11,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.core.widget.ImageViewCompat;
+import androidx.core.view.ViewCompat;
 import androidx.leanback.widget.HeaderItem;
 import androidx.leanback.widget.ListRow;
 import androidx.leanback.widget.PageRow;
@@ -20,6 +23,7 @@ import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
+import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
@@ -30,6 +34,7 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
     private final int mResId;
     private final String mIconUrl;
     private Drawable mDefaultIcon;
+    private ColorStateList mIconTint;
 
     public IconHeaderItemPresenter(int resId, String iconUrl) {
         mResId = resId;
@@ -46,6 +51,8 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
 
         View view = inflater.inflate(R.layout.icon_header_item, null);
         view.setAlpha(mUnselectedAlpha); // Initialize icons to be at half-opacity.
+
+        applyThemeStyle(view);
 
         return new ViewHolder(view);
     }
@@ -76,6 +83,10 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
             } else {
                 Drawable icon = mResId > 0 ? ContextCompat.getDrawable(rootView.getContext(), mResId) : mDefaultIcon;
                 iconView.setImageDrawable(icon);
+                // Tint only built-in (monochrome) icons. Remote icons are channel avatars.
+                if (mIconTint != null && mResId > 0) {
+                    ImageViewCompat.setImageTintList(iconView, mIconTint);
+                }
             }
         }
 
@@ -83,6 +94,34 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
         if (label != null) {
             label.setText(headerItem.getName());
         }
+    }
+
+    /**
+     * Optional sidebar look provided by the current color scheme (e.g. YouTube: white pill on focus).
+     * Legacy color schemes don't define these attrs and keep the original look.
+     */
+    private void applyThemeStyle(View view) {
+        Context context = view.getContext();
+
+        int backgroundResId = Helpers.getThemeAttr(context, R.attr.headerItemBackground);
+        if (backgroundResId > 0) {
+            ViewCompat.setBackground(view, ContextCompat.getDrawable(context, backgroundResId));
+            int paddingH = context.getResources().getDimensionPixelSize(R.dimen.header_item_padding_horizontal);
+            int paddingV = context.getResources().getDimensionPixelSize(R.dimen.header_item_padding_vertical);
+            ViewCompat.setPaddingRelative(view, paddingH, paddingV, paddingH + paddingH / 2, paddingV);
+        }
+
+        int labelColorResId = Helpers.getThemeAttr(context, R.attr.headerLabelColor);
+        TextView label = view.findViewById(R.id.header_label);
+        if (labelColorResId > 0 && label != null) {
+            ColorStateList labelColor = ContextCompat.getColorStateList(context, labelColorResId);
+            if (labelColor != null) {
+                label.setTextColor(labelColor);
+            }
+        }
+
+        int iconTintResId = Helpers.getThemeAttr(context, R.attr.headerIconTint);
+        mIconTint = iconTintResId > 0 ? ContextCompat.getColorStateList(context, iconTintResId) : null;
     }
 
     @Override
