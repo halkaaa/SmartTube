@@ -293,7 +293,7 @@
     <style name="App.Theme.YouTube.Browse" parent="App.Theme.Leanback.Browse">
         <item name="android:windowBackground">@color/yt_background</item>
         <item name="brandColor">@color/yt_background</item>
-        <item name="brandAccentColor">@color/yt_surface_raised</item>
+        <item name="brandAccentColor">@color/yt_glass_fill_focused</item>
         <item name="cardProgressStyle">@style/ProgressBarHorizontal.YouTube</item>
         <item name="shelfBackground">@color/yt_background</item>
         <item name="cardDefaultBackground">@color/yt_background</item>
